@@ -1,0 +1,51 @@
+text,actual_category,predicted_category,matched_keywords,study_score,money_score,travel_score,shopping_score,correct
+The hotel reservation in Mumbai needs confirmation.,Travel,Travel,"{""Study"": [], ""Money"": [], ""Travel"": [""hotel"", ""reservation""], ""Shopping"": []}",0,0,2,0,True
+"Deposit ₹7,500 in the savings account.",Money,Money,"{""Study"": [], ""Money"": [""account"", ""savings""], ""Travel"": [], ""Shopping"": []}",0,2,0,0,True
+"Deposit ₹1,200 in the savings account.",Money,Money,"{""Study"": [], ""Money"": [""account"", ""savings""], ""Travel"": [], ""Shopping"": []}",0,2,0,0,True
+I must reach the railway station by 10 AM.,Travel,Travel,"{""Study"": [], ""Money"": [], ""Travel"": [""station""], ""Shopping"": []}",0,0,1,0,True
+The hotel reservation in Kochi needs confirmation.,Travel,Travel,"{""Study"": [], ""Money"": [], ""Travel"": [""hotel"", ""reservation""], ""Shopping"": []}",0,0,2,0,True
+Our return journey from Jaipur is on Wednesday.,Travel,Shopping,"{""Study"": [], ""Money"": [], ""Travel"": [], ""Shopping"": [""return""]}",0,0,0,1,False
+Remember to renew the insurance policy payment.,Money,Money,"{""Study"": [], ""Money"": [""insurance"", ""payment""], ""Travel"": [], ""Shopping"": []}",0,2,0,0,True
+Find out the return window for the water bottle.,Shopping,Shopping,"{""Study"": [], ""Money"": [], ""Travel"": [], ""Shopping"": [""return""]}",0,0,0,1,True
+My internet bill needs to be settled before tomorrow.,Money,Money,"{""Study"": [], ""Money"": [""bill""], ""Travel"": [], ""Shopping"": []}",0,1,0,0,True
+Plan sightseeing stops in Bengaluru.,Travel,Study,"{""Study"": [], ""Money"": [], ""Travel"": [], ""Shopping"": []}",0,0,0,0,False
+Look for a sale on headphones this Sunday.,Shopping,Study,"{""Study"": [], ""Money"": [], ""Travel"": [], ""Shopping"": []}",0,0,0,0,False
+The store has my water bottle ready for pickup.,Shopping,Shopping,"{""Study"": [], ""Money"": [], ""Travel"": [], ""Shopping"": [""store""]}",0,0,0,1,True
+I must reach the railway station by 2 PM.,Travel,Travel,"{""Study"": [], ""Money"": [], ""Travel"": [""station""], ""Shopping"": []}",0,0,1,0,True
+The teacher moved our biology quiz to Tuesday.,Study,Study,"{""Study"": [""quiz""], ""Money"": [], ""Travel"": [], ""Shopping"": []}",1,0,0,0,True
+Reconcile the expenses for this month.,Money,Study,"{""Study"": [], ""Money"": [], ""Travel"": [], ""Shopping"": []}",0,0,0,0,False
+Collect the boarding pass before departure.,Travel,Travel,"{""Study"": [], ""Money"": [], ""Travel"": [""boarding"", ""departure""], ""Shopping"": []}",0,0,2,0,True
+The store has my headphones ready for pickup.,Shopping,Shopping,"{""Study"": [], ""Money"": [], ""Travel"": [], ""Shopping"": [""store""]}",0,0,0,1,True
+Put snacks and cleaning items in the cart.,Shopping,Study,"{""Study"": [], ""Money"": [], ""Travel"": [], ""Shopping"": []}",0,0,0,0,False
+Find out the return window for the desk lamp.,Shopping,Shopping,"{""Study"": [], ""Money"": [], ""Travel"": [], ""Shopping"": [""return""]}",0,0,0,1,True
+I must reach the railway station by 8 AM.,Travel,Travel,"{""Study"": [], ""Money"": [], ""Travel"": [""station""], ""Shopping"": []}",0,0,1,0,True
+Make flashcards for difficult statistics topics.,Study,Study,"{""Study"": [], ""Money"": [], ""Travel"": [], ""Shopping"": []}",0,0,0,0,True
+My coursework for biology is still pending.,Study,Study,"{""Study"": [], ""Money"": [], ""Travel"": [], ""Shopping"": []}",0,0,0,0,True
+Make flashcards for difficult biology topics.,Study,Study,"{""Study"": [], ""Money"": [], ""Travel"": [], ""Shopping"": []}",0,0,0,0,True
+Look for a sale on a laptop stand this Sunday.,Shopping,Study,"{""Study"": [], ""Money"": [], ""Travel"": [], ""Shopping"": []}",0,0,0,0,False
+Our return journey from Kochi is on Sunday.,Travel,Shopping,"{""Study"": [], ""Money"": [], ""Travel"": [], ""Shopping"": [""return""]}",0,0,0,1,False
+The store has my notebook ready for pickup.,Shopping,Shopping,"{""Study"": [], ""Money"": [], ""Travel"": [], ""Shopping"": [""store""]}",0,0,0,1,True
+Review lecture notes from economics class.,Study,Study,"{""Study"": [""class"", ""lecture""], ""Money"": [], ""Travel"": [], ""Shopping"": []}",2,0,0,0,True
+Find out the return window for the laptop stand.,Shopping,Shopping,"{""Study"": [], ""Money"": [], ""Travel"": [], ""Shopping"": [""return""]}",0,0,0,1,True
+"Deposit ₹3,000 in the savings account.",Money,Money,"{""Study"": [], ""Money"": [""account"", ""savings""], ""Travel"": [], ""Shopping"": []}",0,2,0,0,True
+Our return journey from Jaipur is on Friday.,Travel,Shopping,"{""Study"": [], ""Money"": [], ""Travel"": [], ""Shopping"": [""return""]}",0,0,0,1,False
+Plan sightseeing stops in Pune.,Travel,Study,"{""Study"": [], ""Money"": [], ""Travel"": [], ""Shopping"": []}",0,0,0,0,False
+Check the credit card balance on Sunday.,Money,Study,"{""Study"": [], ""Money"": [], ""Travel"": [], ""Shopping"": []}",0,0,0,0,False
+Review lecture notes from biology class.,Study,Study,"{""Study"": [""class"", ""lecture""], ""Money"": [], ""Travel"": [], ""Shopping"": []}",2,0,0,0,True
+The hotel reservation in Jaipur needs confirmation.,Travel,Travel,"{""Study"": [], ""Money"": [], ""Travel"": [""hotel"", ""reservation""], ""Shopping"": []}",0,0,2,0,True
+My coursework for economics is still pending.,Study,Study,"{""Study"": [], ""Money"": [], ""Travel"": [], ""Shopping"": []}",0,0,0,0,True
+The teacher moved our biology quiz to Monday.,Study,Study,"{""Study"": [""quiz""], ""Money"": [], ""Travel"": [], ""Shopping"": []}",1,0,0,0,True
+Make flashcards for difficult Python topics.,Study,Study,"{""Study"": [], ""Money"": [], ""Travel"": [], ""Shopping"": []}",0,0,0,0,True
+I need to study mathematics for next week.,Study,Study,"{""Study"": [], ""Money"": [], ""Travel"": [], ""Shopping"": []}",0,0,0,0,True
+Review lecture notes from statistics class.,Study,Study,"{""Study"": [""class"", ""lecture""], ""Money"": [], ""Travel"": [], ""Shopping"": []}",2,0,0,0,True
+Need to exchange the size of a purchased item.,Shopping,Study,"{""Study"": [], ""Money"": [], ""Travel"": [], ""Shopping"": []}",0,0,0,0,False
+I need to study economics for next week.,Study,Study,"{""Study"": [], ""Money"": [], ""Travel"": [], ""Shopping"": []}",0,0,0,0,True
+My internet bill needs to be settled before Saturday.,Money,Money,"{""Study"": [], ""Money"": [""bill""], ""Travel"": [], ""Shopping"": []}",0,1,0,0,True
+My coursework for history is still pending.,Study,Study,"{""Study"": [], ""Money"": [], ""Travel"": [], ""Shopping"": []}",0,0,0,0,True
+Check the credit card balance on the 25th.,Money,Study,"{""Study"": [], ""Money"": [], ""Travel"": [], ""Shopping"": []}",0,0,0,0,False
+My internet bill needs to be settled before Wednesday.,Money,Money,"{""Study"": [], ""Money"": [""bill""], ""Travel"": [], ""Shopping"": []}",0,1,0,0,True
+I need to study chemistry for next week.,Study,Study,"{""Study"": [], ""Money"": [], ""Travel"": [], ""Shopping"": []}",0,0,0,0,True
+Check the credit card balance on Wednesday.,Money,Study,"{""Study"": [], ""Money"": [], ""Travel"": [], ""Shopping"": []}",0,0,0,0,False
+Look for a sale on a water bottle this Sunday.,Shopping,Study,"{""Study"": [], ""Money"": [], ""Travel"": [], ""Shopping"": []}",0,0,0,0,False
+The teacher moved our history quiz to Monday.,Study,Study,"{""Study"": [""quiz""], ""Money"": [], ""Travel"": [], ""Shopping"": []}",1,0,0,0,True
+Plan sightseeing stops in Jaipur.,Travel,Study,"{""Study"": [], ""Money"": [], ""Travel"": [], ""Shopping"": []}",0,0,0,0,False

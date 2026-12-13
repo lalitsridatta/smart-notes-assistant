@@ -1,0 +1,7 @@
+[
+  {"query":"What do I owe the landlord when the calendar rolls over?", "expected":["N010"]},
+  {"query":"Send the faulty audio gear back to the seller", "expected":["N008"]},
+  {"query":"Which thing on my list will raise the screen to eye level?", "expected":["N004"]},
+  {"query":"gym membership", "expected":[]},
+  {"query":"How much is the late fee for the chemistry lab report?", "expected":[]}
+]

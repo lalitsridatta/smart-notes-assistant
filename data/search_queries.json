@@ -1,0 +1,74 @@
+[
+  {
+    "query": "coding exam",
+    "expected": [
+      "N001"
+    ]
+  },
+  {
+    "query": "utility payment",
+    "expected": [
+      "N002"
+    ]
+  },
+  {
+    "query": "air travel schedule",
+    "expected": [
+      "N003"
+    ]
+  },
+  {
+    "query": "computer riser",
+    "expected": [
+      "N004"
+    ]
+  },
+  {
+    "query": "statistics homework",
+    "expected": [
+      "N005"
+    ]
+  },
+  {
+    "query": "bank transfer",
+    "expected": [
+      "N006"
+    ]
+  },
+  {
+    "query": "accommodation reservation",
+    "expected": [
+      "N007"
+    ]
+  },
+  {
+    "query": "refund broken earphones",
+    "expected": [
+      "N008"
+    ]
+  },
+  {
+    "query": "chemistry report",
+    "expected": [
+      "N009"
+    ]
+  },
+  {
+    "query": "monthly housing payment",
+    "expected": [
+      "N010"
+    ]
+  },
+  {
+    "query": "railway station",
+    "expected": [
+      "N011"
+    ]
+  },
+  {
+    "query": "groceries",
+    "expected": [
+      "N012"
+    ]
+  }
+]

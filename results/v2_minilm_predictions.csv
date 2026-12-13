@@ -1,0 +1,51 @@
+text,actual_category,predicted_category,max_probability,study_probability,money_probability,travel_probability,shopping_probability,correct
+The hotel reservation in Mumbai needs confirmation.,Travel,Travel,0.37826717,0.19811189,0.24229072,0.37826717,0.18133019,True
+"Deposit ₹7,500 in the savings account.",Money,Money,0.3849137,0.2023702,0.3849137,0.2426539,0.17006217,True
+"Deposit ₹1,200 in the savings account.",Money,Money,0.38225305,0.21004087,0.38225305,0.23597431,0.17173178,True
+I must reach the railway station by 10 AM.,Travel,Travel,0.35721463,0.25050548,0.19892439,0.35721463,0.19335553,True
+The hotel reservation in Kochi needs confirmation.,Travel,Travel,0.38258606,0.19644497,0.24273686,0.38258606,0.17823204,True
+Our return journey from Jaipur is on Wednesday.,Travel,Travel,0.36911368,0.23832346,0.20662895,0.36911368,0.18593392,True
+Remember to renew the insurance policy payment.,Money,Money,0.3341772,0.22520785,0.3341772,0.21076648,0.22984847,True
+Find out the return window for the water bottle.,Shopping,Study,0.30001888,0.30001888,0.22980939,0.21277282,0.2573989,False
+My internet bill needs to be settled before tomorrow.,Money,Money,0.31746057,0.2422675,0.31746057,0.21759489,0.22267702,True
+Plan sightseeing stops in Bengaluru.,Travel,Travel,0.38248798,0.22905777,0.19687249,0.38248798,0.19158177,True
+Look for a sale on headphones this Sunday.,Shopping,Shopping,0.3371021,0.24831803,0.20647722,0.20810269,0.3371021,True
+The store has my water bottle ready for pickup.,Shopping,Shopping,0.3158554,0.21122889,0.24303581,0.22987981,0.3158554,True
+I must reach the railway station by 2 PM.,Travel,Travel,0.36094272,0.24644849,0.20226364,0.36094272,0.1903451,True
+The teacher moved our biology quiz to Tuesday.,Study,Study,0.48192716,0.48192716,0.16268049,0.17880714,0.1765852,True
+Reconcile the expenses for this month.,Money,Money,0.35085937,0.2358896,0.35085937,0.19628443,0.21696657,True
+Collect the boarding pass before departure.,Travel,Travel,0.37480834,0.21268763,0.21401086,0.37480834,0.19849321,True
+The store has my headphones ready for pickup.,Shopping,Shopping,0.35185432,0.19983062,0.2044612,0.24385382,0.35185432,True
+Put snacks and cleaning items in the cart.,Shopping,Shopping,0.30900586,0.2563314,0.20953013,0.22513261,0.30900586,True
+Find out the return window for the desk lamp.,Shopping,Study,0.2920958,0.2920958,0.21615133,0.21524942,0.27650344,False
+I must reach the railway station by 8 AM.,Travel,Travel,0.35041523,0.25624615,0.19985075,0.35041523,0.19348788,True
+Make flashcards for difficult statistics topics.,Study,Study,0.5130074,0.5130074,0.16054331,0.15916732,0.16728199,True
+My coursework for biology is still pending.,Study,Study,0.5050623,0.5050623,0.14678796,0.17787324,0.17027648,True
+Make flashcards for difficult biology topics.,Study,Study,0.5111835,0.5111835,0.14631434,0.16365622,0.17884596,True
+Look for a sale on a laptop stand this Sunday.,Shopping,Shopping,0.32302254,0.24838805,0.21397845,0.21461098,0.32302254,True
+Our return journey from Kochi is on Sunday.,Travel,Travel,0.41442534,0.21358158,0.20533752,0.41442534,0.16665557,True
+The store has my notebook ready for pickup.,Shopping,Shopping,0.32621065,0.20313251,0.22005086,0.25060597,0.32621065,True
+Review lecture notes from economics class.,Study,Study,0.40868437,0.40868437,0.214127,0.18504894,0.19213967,True
+Find out the return window for the laptop stand.,Shopping,Shopping,0.28911576,0.2772943,0.20218083,0.23140919,0.28911576,True
+"Deposit ₹3,000 in the savings account.",Money,Money,0.3946789,0.19773787,0.3946789,0.23642291,0.17116027,True
+Our return journey from Jaipur is on Friday.,Travel,Travel,0.37528497,0.23666643,0.20556162,0.37528497,0.18248704,True
+Plan sightseeing stops in Pune.,Travel,Travel,0.37906617,0.23470114,0.19526416,0.37906617,0.19096854,True
+Check the credit card balance on Sunday.,Money,Money,0.35018304,0.22558281,0.35018304,0.20689268,0.2173415,True
+Review lecture notes from biology class.,Study,Study,0.51619846,0.51619846,0.14276461,0.1723083,0.16872866,True
+The hotel reservation in Jaipur needs confirmation.,Travel,Travel,0.35588035,0.20886563,0.24600309,0.35588035,0.18925089,True
+My coursework for economics is still pending.,Study,Study,0.4373357,0.4373357,0.20040466,0.17401184,0.18824777,True
+The teacher moved our biology quiz to Monday.,Study,Study,0.48370665,0.48370665,0.16288528,0.17825067,0.17515738,True
+Make flashcards for difficult Python topics.,Study,Study,0.44943932,0.44943932,0.17543693,0.1787116,0.19641218,True
+I need to study mathematics for next week.,Study,Study,0.49130395,0.49130395,0.17761491,0.1705224,0.1605587,True
+Review lecture notes from statistics class.,Study,Study,0.47908506,0.47908506,0.16645661,0.18034382,0.1741145,True
+Need to exchange the size of a purchased item.,Shopping,Shopping,0.33573765,0.25410414,0.23032959,0.17982872,0.33573765,True
+I need to study economics for next week.,Study,Study,0.45830512,0.45830512,0.21221994,0.16139719,0.16807774,True
+My internet bill needs to be settled before Saturday.,Money,Money,0.32827768,0.23368114,0.32827768,0.21782689,0.22021425,True
+My coursework for history is still pending.,Study,Study,0.45610604,0.45610604,0.1691471,0.19666845,0.17807837,True
+Check the credit card balance on the 25th.,Money,Money,0.33260906,0.21767166,0.33260906,0.21757808,0.2321412,True
+My internet bill needs to be settled before Wednesday.,Money,Money,0.33209625,0.23227987,0.33209625,0.21386413,0.22175968,True
+I need to study chemistry for next week.,Study,Study,0.5238244,0.5238244,0.15447217,0.17006154,0.15164188,True
+Check the credit card balance on Wednesday.,Money,Money,0.35603043,0.24371111,0.35603043,0.19174322,0.20851526,True
+Look for a sale on a water bottle this Sunday.,Shopping,Shopping,0.30500558,0.275553,0.23444888,0.18499255,0.30500558,True
+The teacher moved our history quiz to Monday.,Study,Study,0.42977214,0.42977214,0.18875234,0.19868007,0.18279545,True
+Plan sightseeing stops in Jaipur.,Travel,Travel,0.360363,0.23887548,0.20346956,0.360363,0.19729201,True

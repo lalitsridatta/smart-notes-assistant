@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Smart Notes</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f5ef;color:#20362d;font:16px system-ui,sans-serif}main{width:min(880px,92%);margin:48px auto}h1{font:clamp(48px,9vw,86px) Georgia,serif;margin:0 0 24px;letter-spacing:-.06em}h2{font:28px Georgia,serif;margin:0 0 16px}form,article{background:#fff;border:1px solid #dadfd4;border-radius:14px;padding:20px}textarea,input,select,button{font:inherit;border-radius:8px;padding:10px;border:1px solid #bcc8ba;color:inherit;background:#fff}textarea{display:block;width:100%;resize:vertical;margin:8px 0 12px}button{cursor:pointer;background:#234c39;color:#fff;border-color:#234c39}button.secondary{background:transparent;color:#234c39}.bar{display:flex;gap:10px;flex-wrap:wrap;margin:28px 0 18px}.bar input{flex:1;min-width:180px}#notes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:12px}article p{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.55}small{color:#506055;overflow-wrap:anywhere}.tag{display:inline-block;padding:4px 8px;border-radius:6px;background:#e2eddf;margin-right:8px}.warning{background:#fff0c7;color:#634600}#status{min-height:1.5em}
+</style>
+<main>
+<h1>Smart Notes</h1>
+<form id="add">
+<label for="text">New note</label>
+<textarea id="text" rows="4" maxlength="1000" placeholder="What do you want to remember?" required></textarea>
+<button>Save note</button>
+</form>
+<div class="bar">
+<input id="query" aria-label="Search notes" placeholder="Search notes">
+<select id="category" aria-label="Filter by category">
+<option value="">All categories</option><option>Study</option><option>Money</option><option>Travel</option><option>Shopping</option>
+</select>
+<button id="import" class="secondary">Load starter notes</button>
+</div>
+<h2>Saved notes</h2>
+<p id="status" role="status"></p>
+<section id="notes" aria-label="Saved notes"></section>
+<footer><small id="server"></small></footer>
+</main>
+<script>
+const get = id => document.getElementById(id);
+const status = get('status');
+async function request(path, options) {
+  const response = await fetch(path, options);
+  const data = await response.json();
+  if (!response.ok) throw Error(data.error || 'Request failed.');
+  if (path === '/health') {
+    get('server').textContent = `Model ${data.model} · threshold ${data.threshold.toFixed(2)} · server ${data.instance}`;
+  }
+  return data;
+}
+function element(tag, text, className = '') {
+  const node = document.createElement(tag);
+  node.textContent = text;
+  node.className = className;
+  return node;
+}
+let version = 0;
+async function refresh() {
+  const current = ++version;
+  try {
+    const params = new URLSearchParams({category:get('category').value,q:get('query').value});
+    const notes = await request('/notes?' + params);
+    if (current !== version) return;
+    get('notes').replaceChildren(...notes.map(note => {
+      const card = element('article','');
+      card.append(element('span',note.category,'tag'));
+      if (note.uncertain) card.append(element('span','Uncertain','tag warning'));
+      card.append(element('p',note.text),element('small',note.id));
+      return card;
+    }));
+    if (!notes.length) get('notes').append(element('p',get('query').value.trim() ? 'No matching notes.' : 'No notes in this view.'));
+  } catch(error) { status.textContent = error.message; }
+}
+async function action(button, run) {
+  button.disabled = true;
+  try { await run(); await refresh(); }
+  catch(error) { status.textContent = error.message; }
+  finally { button.disabled = false; }
+}
+get('add').onsubmit = event => {
+  event.preventDefault();
+  action(event.currentTarget.querySelector('button'), async () => {
+    const note = await request('/notes',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text:get('text').value})});
+    get('text').value = '';
+    await showServer();
+    status.textContent = 'Saved as ' + note.category + (note.uncertain ? ' (uncertain).' : '.');
+  });
+};
+get('import').onclick = event => action(event.currentTarget, async () => {
+  const result = await request('/import',{method:'POST'});
+  status.textContent = result.added ? 'Loaded ' + result.added + ' starter notes.' : 'Starter notes already loaded.';
+});
+get('category').onchange = refresh;
+let timer;
+get('query').oninput = () => { ++version; clearTimeout(timer); timer = setTimeout(refresh,250); };
+async function showServer() {
+  try { await request('/health'); }
+  catch { get('server').textContent = 'Server version unavailable'; }
+}
+showServer();
+refresh();
+</script>
+
