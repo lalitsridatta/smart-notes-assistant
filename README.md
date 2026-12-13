@@ -32,7 +32,7 @@ Open [http://127.0.0.1:8000](http://127.0.0.1:8000). Click **Load starter notes*
 .venv/Scripts/python -m streamlit run streamlit_app.py
 ```
 
-For Streamlit Community Cloud, select the GitHub repository, branch `main`, entry point `streamlit_app.py`, and Python 3.12. The demo starts with the 12 sample notes. Notes added in the demo are kept for the session. The local web app provides SQLite persistence and the HTTP API.
+For Streamlit Community Cloud, select the GitHub repository, branch `main`, entry point `streamlit_app.py`, and Python 3.12. The demo starts with the 12 sample notes. Refresh the same demo URL to keep saved notes. Anyone with the demo URL can view its notes. The server-local database can be lost if the cloud host recreates the app. The local web app provides SQLite persistence and the HTTP API.
 
 ## How it works
 

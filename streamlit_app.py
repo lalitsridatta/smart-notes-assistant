@@ -1,6 +1,8 @@
 """Streamlit demo for the shipped Smart Notes classifier and semantic search."""
+from contextlib import closing
 import json
-from uuid import uuid4
+import sqlite3
+from uuid import UUID, uuid4
 
 import streamlit as st
 from sentence_transformers import SentenceTransformer
@@ -31,6 +33,7 @@ def classify_notes(texts):
     ]
 
 
+@st.cache_data
 def starter_notes():
     """Classify the bundled sample notes while preserving their original IDs."""
     samples = json.loads((ROOT / "data/starter_notes.json").read_text(encoding="utf-8"))
@@ -48,14 +51,46 @@ def search_notes(query, notes):
     return [note for similarity, note in ranked if similarity >= 0.30][:10]
 
 
+DEMO_DATABASE = ROOT / "streamlit-notes.sqlite3"
+
+
+def demo_id():
+    """Reuse the collection identified by the current URL after a refresh."""
+    try:
+        identifier = UUID(st.query_params.get("demo", ""))
+        if identifier.version == 4:
+            return identifier.hex
+    except ValueError:
+        pass
+    identifier = uuid4().hex
+    st.query_params["demo"] = identifier
+    return identifier
+
+
+def saved_notes(database, collection, note=None):
+    """Save an optional note, then read this collection from SQLite."""
+    with closing(sqlite3.connect(database)) as db, db:
+        db.execute(
+            "CREATE TABLE IF NOT EXISTS demo_notes "
+            "(collection TEXT NOT NULL, payload TEXT NOT NULL)"
+        )
+        if note is not None:
+            db.execute(
+                "INSERT INTO demo_notes VALUES (?, ?)",
+                (collection, json.dumps({"id": str(uuid4()), **note})),
+            )
+        rows = db.execute(
+            "SELECT payload FROM demo_notes WHERE collection = ? ORDER BY rowid DESC",
+            (collection,),
+        ).fetchall()
+    return [json.loads(payload) for (payload,) in rows]
+
+
 def main():
     st.set_page_config(page_title="Smart Notes Assistant")
     st.title("Smart Notes Assistant")
-    st.caption("Demo notes and new saves are kept for this session.")
-
-    if "notes" not in st.session_state:
-        with st.spinner("Loading the model and demo notes…"):
-            st.session_state.notes = starter_notes()
+    st.caption("Use this same demo URL to keep your notes after refreshing.")
+    collection = demo_id()
 
     with st.form("add_note", clear_on_submit=True):
         text = st.text_area("New note", max_chars=1000)
@@ -63,7 +98,7 @@ def main():
     if submitted:
         if text.strip():
             note = classify_notes([text.strip()])[0]
-            st.session_state.notes.insert(0, {"id": str(uuid4()), **note})
+            saved_notes(DEMO_DATABASE, collection, note)
             status = " (uncertain)" if note["uncertain"] else ""
             st.success(f"Saved as {note['category']}{status}.")
         else:
@@ -72,7 +107,7 @@ def main():
     query = st.text_input("Search notes").strip()
     category = st.selectbox("Filter by category", ("All categories", *CATEGORIES))
     notes = [
-        note for note in st.session_state.notes
+        note for note in [*saved_notes(DEMO_DATABASE, collection), *starter_notes()]
         if category == "All categories" or note["category"] == category
     ]
     matches = search_notes(query, notes)
