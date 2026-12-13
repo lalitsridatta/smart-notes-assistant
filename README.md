@@ -1,103 +1,92 @@
 # Smart Notes Assistant
 
-The submitted app runs V2 with a 0.25 uncertainty threshold. Use Python 3.12.
-The first setup requires access to the Python package index and Hugging Face.
+Save a short note, get a suggested category, and find it again by meaning. The app classifies notes as **Study**, **Money**, **Travel**, or **Shopping** and shows **Uncertain** when the model is unsure.
 
-```powershell
-python -m venv .venv
-.venv/Scripts/python -m pip install -r requirements-v2.txt
-.venv/Scripts/python -c "from sentence_transformers import SentenceTransformer; SentenceTransformer('sentence-transformers/all-MiniLM-L6-v2')"
-.venv/Scripts/python -m models.experiment_v2_other --grouped --app-threshold 0.25 --save-model
-.venv/Scripts/python -u app.py
-```
+For example, you can save “Pay the electricity bill before Friday” and find it later by searching for “utility payment.” The two phrases can match even though they share no words.
 
-On macOS or Linux, use `.venv/bin/python` after creating the environment.
-Open http://127.0.0.1:8000 and use **Load starter notes** to import the samples.
-In a separate terminal, run the checks below.
+## Quick start
 
-```powershell
-.venv/Scripts/python -m pytest -q tests
-.venv/Scripts/python -X utf8 examples/test_api.py --url http://127.0.0.1:8000/classify
-.venv/Scripts/python -m models.evaluate_search
-```
+Use **Python 3.12**. First-time setup needs access to PyPI for dependencies and Hugging Face for the MiniLM encoder. The bundled classifier runs on CPU without an API key.
 
-The tests use disposable databases. The search command reproduces the
-two starter-set hit rates. See RESULTS.md for the travel-packing errors
-and the search false match.
-
-## V0 keyword baseline
-
-V0 is the CPU-only keyword classification baseline for the Vaulth AI assessment. Run the commands from this folder with Python 3.12. No credentials are required.
+From the repository root on Windows:
 
 ```powershell
 python -m venv .venv
 .venv/Scripts/python -m pip install -r requirements.txt
-.venv/Scripts/python -m models.v0_baseline
+.venv/Scripts/python -c "from sentence_transformers import SentenceTransformer; SentenceTransformer('sentence-transformers/all-MiniLM-L6-v2')"
+```
+
+On macOS or Linux, create the environment with `python3.12 -m venv .venv` and use `.venv/bin/python` in the commands below.
+
+### Local web app and API
+
+```powershell
+.venv/Scripts/python -u app.py
+```
+
+Open [http://127.0.0.1:8000](http://127.0.0.1:8000). Click **Load starter notes** to import 12 examples, or write your own. Use the category filter and search box to find saved notes. Notes persist across restarts in `notes.sqlite3`. Use `--database PATH` to choose a different database and `--port PORT` to change the port.
+
+### Streamlit demo
+
+```powershell
+.venv/Scripts/python -m streamlit run streamlit_app.py
+```
+
+For Streamlit Community Cloud, select the GitHub repository, branch `main`, entry point `streamlit_app.py`, and Python 3.12. The demo starts with the 12 sample notes. Notes added in the demo are kept for the session. The local web app provides SQLite persistence and the HTTP API.
+
+## How it works
+
+- **Classification.** MiniLM encodes each note into a 384-dimensional vector. A trained logistic regression model scores the four public categories and an internal `Other` category.
+- **Uncertainty.** The API returns the highest-scoring public category. It sets `uncertain` to `true` when `Other` wins or the best public category’s original probability is below **0.25**.
+- **Search.** MiniLM encodes the query and saved notes. The app ranks matches by cosine similarity and shows up to ten results with a score of at least **0.30**.
+
+## Example API request
+
+With the local app running, use a separate PowerShell terminal:
+
+```powershell
+Invoke-RestMethod -Method Post -Uri http://127.0.0.1:8000/classify -ContentType 'application/json' -Body '{"text":"Pay the electricity bill."}'
+```
+
+The response contains `category` and `uncertain`. The full request and response contract is in [API_CONTRACT.md](API_CONTRACT.md).
+
+## Evaluation
+
+The original dataset has **156 training notes** and **50 validation notes**.
+
+| Model | What it uses | Correct on validation | Macro-F1 |
+| --- | --- | ---: | ---: |
+| V0 | Keyword rules | 35/50 | 0.6980 |
+| V1 | Word and character TF-IDF with logistic regression | 43/50 | 0.8611 |
+| V2 | MiniLM with four-class logistic regression | 48/50 | 0.9594 |
+
+The shipped V2 model adds the internal `Other` class. It classified **50/50** validation notes correctly and flagged **2/50** as uncertain. The starter search benchmark found the expected note in the top three for **12/12** queries with MiniLM, compared with **3/12** for keyword overlap.
+
+These small datasets were inspected during development. Grouped cross-validation selected an uncertainty cutoff of **0.22**. We later chose **0.25** to catch more out-of-scope notes after observing the trade-off. For example, “pack snacks for journey” can still be classified as Shopping. Search can also retrieve a related note that lacks the specific detail requested. See [RESULTS.md](RESULTS.md) for the evaluation design, raw counts, and failure examples.
+
+## Reproduce and test
+
+The classifier is bundled. Use the rebuild command to reproduce the shipped model after downloading MiniLM.
+
+```powershell
+.venv/Scripts/python -m models.experiment_v2_other --grouped --app-threshold 0.25 --save-model
+.venv/Scripts/python -m models.evaluate_search
+.venv/Scripts/python -m models.evaluate_hard_search
 .venv/Scripts/python -m pytest -q tests
 ```
 
-On macOS or Linux, use `python3.12` for setup and `.venv/bin/python` for the other commands. Run tests under `tests` to exclude the supplied API smoke-check script.
-
-The evaluator prints validation metrics and writes `results/v0_predictions.csv` in input order. Each row includes the original text, actual and predicted labels, matched input tokens grouped by category, four scores, and a correctness flag.
-
-## Classification rules
-
-Read `models/v0_baseline.py` for the keyword groups. The classifier lowercases and tokenizes each note, then awards each category one point per matching group. Variants and repeated mentions count once. The highest score wins. Ties go to the more frequent training label, then to the first label in the fixed order Study, Money, Travel, Shopping. All-zero scores fall back to Study, the training majority. The evaluator counts all-zero scores separately from ties with positive evidence.
-
-See [RESULTS.md](RESULTS.md) for the measured errors and their causes. The baseline depends on vocabulary coverage, gives every keyword group equal weight, and cannot infer the meaning of a word in context. The full assessment requires a trained classifier, uncertainty, search, persistence, and an application with an API. Those items are outside V0.
-
-
-## V1 and tuned V1
-
-Run these commands from the project directory after installing the pinned dependencies.
+With the local app still running, run the API smoke test from a separate terminal:
 
 ```powershell
-python -m models.v0_baseline
-python -m models.v1_tfidf
-python -m models.tune_v1
-python -m pytest -q tests
+.venv/Scripts/python -X utf8 examples/test_api.py --url http://127.0.0.1:8000/classify
 ```
 
-V1 uses TF-IDF to represent notes as sparse word and phrase features. Logistic regression learns weights for the four categories and produces class probabilities. Train and inspect the original model with `python -m models.v1_tfidf --predict "Finish the assignment"` after running training. The tuning command uses only training folds for parameter selection and writes a separate fitted model and predictions. It compares against the existing V0 and V1 prediction CSVs after verifying that both match the supplied validation rows.
+| Path | Contents |
+| --- | --- |
+| `app.py`, `web/` | Local HTTP API, SQLite-backed app, and browser interface |
+| `streamlit_app.py` | Streamlit demo |
+| `models/` | Classifiers, training scripts, and evaluation commands |
+| `data/`, `results/` | Training and evaluation examples, predictions, and metrics |
+| `tests/`, `examples/` | Automated tests and API smoke test |
 
-## V2 MiniLM classifier
-
-V2 uses a frozen MiniLM encoder on CPU and a logistic regression head. Install the optional dependency with `python -m pip install -r requirements-v2.txt`. On a machine with network access, populate the model cache once with `python -c "from sentence_transformers import SentenceTransformer; SentenceTransformer('sentence-transformers/all-MiniLM-L6-v2')"`. V2 runs from the local cache.
-
-```powershell
-python -m models.v2_minilm
-python -m models.v2_minilm --predict "Pack my luggage for the trip"
-```
-
-Training saves the fitted classifier head in `models/v2_minilm_model.joblib`. Prediction also requires the cached MiniLM encoder. See the `v2_minilm_*.csv` files in `results` for fold scores and per-note predictions.
-
-## Run the Smart Notes app
-
-Use the V2 environment and cached MiniLM encoder described above. Run `python -m models.experiment_v2_other --grouped --save-model --app-threshold 0.25` to reproduce the experiment and rebuild the selected app model. Then run:
-
-```powershell
-python app.py
-python examples/test_api.py --url http://127.0.0.1:8000/classify
-```
-
-Open http://127.0.0.1:8000 in your browser. Use **Load starter notes** to import the 12 examples. Notes are saved in a local SQLite database. Pass `--database PATH` to use a different database or `--port PORT` to change the port. Run the API smoke test in a separate terminal while the app is running.
-
-The app uses V2 with an internal Other class. It returns the highest-scoring public category and flags a note when Other wins or the public category's original probability is below 0.25. Previously saved notes retain their original classifications and flags. Search ranks notes by cosine similarity with the same MiniLM encoder and returns up to ten matches above 0.30. These thresholds are initial settings for the working app.
-
-The startup log shows the loaded model path, threshold, database path,
-process ID, and server instance. The UI footer and `/health` display the
-instance and threshold. API responses carry the same instance in
-`X-Smart-Notes-Instance`. Use `python app.py --database PATH` with a new
-path to exercise a clean database.
-
-## Streamlit demo
-
-From the project folder, install `requirements.txt` and run
-`python -m streamlit run streamlit_app.py` with Python 3.12.
-
-For Streamlit Community Cloud, push this folder's contents to GitHub and
-select `streamlit_app.py` as the entry point and Python 3.12 in deployment
-settings. The demo downloads MiniLM on first use and loads the bundled
-classifier with its saved 0.25 cutoff. It starts with the 12 starter notes.
-Notes added in the demo are session-only. The local HTTP app and its SQLite
-storage remain available through `python app.py`.
+See [AI_WORKFLOW.md](AI_WORKFLOW.md) for development notes and how AI-assisted changes were verified.
